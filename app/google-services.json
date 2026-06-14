@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "988422313149",
+    "firebase_url": "https://lumora---live-dating-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "lumora---live-dating",
+    "storage_bucket": "lumora---live-dating.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:988422313149:android:078d4bd9d55fc0a43b53d4",
+        "android_client_info": {
+          "package_name": "com.example.lumora_livedatingmeet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAbUk8gYA-8zdT1rKdymN1_NXT6Xbd9YE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
