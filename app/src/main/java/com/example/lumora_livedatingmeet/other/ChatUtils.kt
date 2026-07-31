@@ -28,7 +28,7 @@ object ChatUtils {
             val originalBitmap = BitmapFactory.decodeStream(inputStream)
             inputStream.close()
 
-            // resize
+
             val ratio = maxSize.toFloat() / maxOf(originalBitmap.width, originalBitmap.height)
             val width = (originalBitmap.width * ratio).toInt()
             val height = (originalBitmap.height * ratio).toInt()

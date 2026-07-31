@@ -6,6 +6,8 @@
     android:layout_height="match_parent"
     android:fillViewport="true"
     android:background="@color/white"
+    android:fitsSystemWindows="true"
+    android:windowSoftInputMode="adjustResize|stateHidden"
     tools:context=".fragment.LocationFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout

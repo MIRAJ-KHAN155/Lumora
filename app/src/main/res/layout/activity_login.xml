@@ -6,6 +6,8 @@
     android:layout_width="match_parent"
     android:orientation="vertical"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:windowSoftInputMode="adjustResize|stateHidden"
     android:background="@color/white"
     tools:context=".login.Login">
     <ImageView
@@ -32,20 +34,10 @@
             android:layout_height="wrap_content"
             android:textSize="15sp"
             android:textStyle="bold"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="40dp"
             android:gravity="center"
             android:textColor="@color/black"
             android:text="Please login to continue"/>
-        <Button
-            android:id="@+id/etEmail"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Continue with Email"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:layout_marginTop="20dp"
-            android:textSize="20sp"
-            android:backgroundTint="@color/buttoncolor"/>
         <Button
             android:id="@+id/continueWithPhoneNumber"
             android:layout_width="match_parent"

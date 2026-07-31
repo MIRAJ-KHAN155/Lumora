@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:background="@color/white"
-    android:orientation="vertical"
     android:layout_height="match_parent"
-    tools:context=".login.AddProfile">
+    android:fitsSystemWindows="true"
+    android:windowSoftInputMode="adjustResize|stateHidden"
+    android:fillViewport="true">
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/white"
+        tools:context=".login.AddProfile">
+
     <ImageButton
         android:id="@+id/backButtom"
         android:layout_width="wrap_content"
@@ -82,7 +90,10 @@
             android:id="@+id/etBirth"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="date"/>
+            android:focusable="false"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:inputType="none"/>
     </com.google.android.material.textfield.TextInputLayout>
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/enterAddress"
@@ -99,16 +110,17 @@
     </com.google.android.material.textfield.TextInputLayout>
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/gender"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
         android:layout_width="match_parent"
         android:hint="Gender"
         android:layout_marginTop="10dp"
         android:layout_marginHorizontal="20dp"
         android:layout_height="wrap_content">
-        <com.google.android.material.textfield.TextInputEditText
+        <AutoCompleteTextView
             android:id="@+id/etGender"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="text"/>
+            android:inputType="none"/>
     </com.google.android.material.textfield.TextInputLayout>
     <Button
         android:id="@+id/profileContinue"
@@ -121,4 +133,5 @@
         android:textStyle="bold"
         android:textColor="@color/white"
         android:backgroundTint="@color/buttoncolor"/>
-</LinearLayout>
+    </LinearLayout>
+</ScrollView>

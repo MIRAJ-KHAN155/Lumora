@@ -33,7 +33,7 @@ class CallActivity : AppCompatActivity() {
     private var isMuted = false
     private var isSpeakerOn = true
     private var isVideoOff = false
-    private var timerRunning = false // এটা অ্যাড করলাম
+    private var timerRunning = false
 
     private var callListener: ValueEventListener? = null
     private val handler = Handler(Looper.getMainLooper())
