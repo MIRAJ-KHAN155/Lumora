@@ -59,6 +59,7 @@ dependencies {
     implementation("com.github.bumptech.glide:glide:4.16.0")
     implementation("com.airbnb.android:lottie:6.4.0")
     implementation("com.firebase:geofire-android:3.2.0")
-    implementation("io.agora.rtc:full-sdk:4.3.2")
-    implementation("androidx.lifecycle:lifecycle-process:2.8.6")
+    implementation("androidx.lifecycle:lifecycle-process:2.8.7")
+    implementation("io.agora.rtc:full-sdk:4.3.0")
+
 }

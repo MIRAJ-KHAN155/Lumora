@@ -5,6 +5,8 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/background"
+    android:fitsSystemWindows="true"
+    android:windowSoftInputMode="adjustResize|stateHidden"
     tools:context=".fragment.HomeFragment">
     <LinearLayout
         android:id="@+id/layoutNoUser"

@@ -7,14 +7,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import com.bumptech.glide.Glide
 import com.example.lumora_livedatingmeet.R
 import com.example.lumora_livedatingmeet.databinding.FragmentProfileBinding
 import com.example.lumora_livedatingmeet.other.EditProfileActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
-
-
+import android.graphics.BitmapFactory
+import android.util.Base64
 
 class ProfileFragment : Fragment() {
     private var _binding: FragmentProfileBinding? = null
@@ -49,33 +48,38 @@ class ProfileFragment : Fragment() {
         }
     }
     private fun loadProfileDataFromFirebase(){
-        val currentUid = auth.currentUser?.uid
+        val currentUid = auth.currentUser?.uid ?: return
 
-        if (currentUid != null) {
-            database.getReference("users").child(currentUid).get()
-                .addOnSuccessListener { snapshot ->
-                    if (snapshot.exists()) {
-                        val name = snapshot.child("name").value.toString()
-                        val email = snapshot.child("email").value.toString()
-                        val profileImageUrl = snapshot.child("profileImage").value.toString()
+        database.getReference("users").child(currentUid).get()
+            .addOnSuccessListener { snapshot ->
+                if (snapshot.exists()) {
+                    val name = snapshot.child("name").getValue(String::class.java) ?: "User"
+                    val email = snapshot.child("email").getValue(String::class.java) ?: ""
+                    val profileImageBase64 = snapshot.child("profileImage").getValue(String::class.java) ?: ""
 
-                        binding.tvUserName.text = name
-                        binding.tvUserEmail.text = email
+                    binding.tvUserName.text = name
+                    binding.tvUserEmail.text = email
 
-                        if (profileImageUrl.isNotEmpty()) {
-                            Glide.with(this)
-                                .load(profileImageUrl)
-                                .placeholder(R.drawable.profileview)
-                                .into(binding.profileImage)
-                        }else{
+                    if (profileImageBase64.isNotEmpty()) {
+                        try {
+                            val imageBytes = Base64.decode(profileImageBase64, Base64.DEFAULT)
+                            val bitmap = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
+                            binding.profileImage.setImageBitmap(bitmap)
+                        } catch (e: Exception) {
                             binding.profileImage.setImageResource(R.drawable.profileview)
                         }
+                    } else {
+                        binding.profileImage.setImageResource(R.drawable.profileview)
                     }
                 }
-                .addOnFailureListener {
-                    Toast.makeText(requireContext(), "Failed to load profile data", Toast.LENGTH_LONG).show()
-                }
-        }
+            }
+            .addOnFailureListener {
+                Toast.makeText(requireContext(), "Failed to load profile", Toast.LENGTH_SHORT).show()
+            }
+    }
+    override fun onResume() {
+        super.onResume()
+        loadProfileDataFromFirebase()
     }
 
 

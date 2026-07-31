@@ -8,23 +8,26 @@ data class UserModel(
     val address: String? = "",
     val gender: String? = "",
     val profileImage: String? = "",
-    val status: String? = "Online",
+    val status: String? = "Offline",
     val interests: List<String>? = emptyList()
 )
+
 data class Message(
-    var messageId: String? = null,
-    var senderId: String? = null,
-    var receiverId: String? = null,
-    var type: String? = "text",
-    var text: String? = "",
-    var imageBase64: String? = null,
-    var timestamp: Long? = 0L,
-    var seen: Boolean? = false,
-    var reactions: Map<String, String>? = null,
-    var deletedFor: Map<String, Boolean>? = null
+    val messageId: String? = "",
+    val senderId: String? = "",
+    val receiverId: String? = "",
+    val type: String? = "text",
+    val text: String? = "",
+    val imageBase64: String? = "",
+    val timestamp: Long? = 0L,
+    val seen: Boolean? = false,
+    val reactions: Map<String, String>? = null,
+    val deletedFor: Map<String, Boolean>? = null,
+    val replyTo: String? = null
 )
 
 data class ChatPreview(
+    val chatId: String = "",
     val otherUser: UserModel = UserModel(),
     val lastMessage: String = "",
     val lastMessageType: String = "text",
@@ -33,4 +36,13 @@ data class ChatPreview(
     val isOnline: Boolean = false
 )
 
-
+data class CallModel(
+    val callId: String? = "",
+    val callerId: String? = "",
+    val receiverId: String? = "",
+    val callerName: String? = "",
+    val callerImage: String? = "",
+    val type: String? = "voice",
+    val status: String? = "ringing",
+    val timestamp: Long? = 0L
+)

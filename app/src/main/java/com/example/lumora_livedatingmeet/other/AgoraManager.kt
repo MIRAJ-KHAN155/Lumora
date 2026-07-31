@@ -24,7 +24,7 @@ object AgoraManager {
                 mChannelProfile = Constants.CHANNEL_PROFILE_COMMUNICATION
             }
             engine = RtcEngine.create(config)
-            engine?.enableVideo() // এটা must
+            engine?.enableVideo()
             engine?.enableAudio()
             Log.d("Agora", "Engine initialized")
             engine

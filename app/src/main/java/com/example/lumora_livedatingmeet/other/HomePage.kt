@@ -1,5 +1,6 @@
 package com.example.lumora_livedatingmeet.other
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -22,6 +23,11 @@ import com.example.lumora_livedatingmeet.fragment.HomeFragment
 import com.example.lumora_livedatingmeet.fragment.LocationFragment
 import com.example.lumora_livedatingmeet.fragment.MessageFragment
 import com.example.lumora_livedatingmeet.fragment.ProfileFragment
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ValueEventListener
 
 class HomePage : AppCompatActivity() {
 
@@ -34,6 +40,8 @@ class HomePage : AppCompatActivity() {
 
         binding = ActivityHomePageBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        listenIncomingCalls()
 
         binding.bottomnavigation.itemIconTintList = null
         binding.navigationView.itemIconTintList = null
@@ -153,5 +161,39 @@ class HomePage : AppCompatActivity() {
             return true
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    // HomePage.kt এর onViewCreated বা onCreate-এ
+    private fun listenIncomingCalls() {
+        val myUid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val db = FirebaseDatabase.getInstance()
+
+        db.getReference("calls").child(myUid).addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(snap: DataSnapshot) {
+                snap.children.forEach { callerSnap ->
+                    val callerUid = callerSnap.key ?: return@forEach
+                    val status = callerSnap.child("status").getValue(String::class.java) ?: return@forEach
+                    val type = callerSnap.child("type").getValue(String::class.java) ?: "voice"
+
+                    if (status == "ringing") {
+                        db.getReference("users").child(callerUid).get().addOnSuccessListener { userSnap ->
+                            val callerName = userSnap.child("name").getValue(String::class.java) ?: "Unknown"
+                            val callerImage = userSnap.child("profileImage").getValue(String::class.java) ?: ""
+                            val callId = callerSnap.child("callId").getValue(String::class.java) ?: ""
+
+                            startActivity(Intent(this@HomePage, CallActivity::class.java).apply {
+                                putExtra("CALL_ID", callId)
+                                putExtra("OTHER_UID", callerUid)
+                                putExtra("OTHER_NAME", callerName)
+                                putExtra("OTHER_IMAGE", callerImage)
+                                putExtra("IS_VIDEO", type == "video")
+                                putExtra("IS_INCOMING", true)
+                            })
+                        }
+                    }
+                }
+            }
+            override fun onCancelled(e: DatabaseError) {}
+        })
     }
 }

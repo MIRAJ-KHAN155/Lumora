@@ -1,19 +1,22 @@
 package com.example.lumora_livedatingmeet.adapter
 
+import android.graphics.BitmapFactory
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.example.lumora_livedatingmeet.R
 import com.example.lumora_livedatingmeet.data.UserModel
 import com.example.lumora_livedatingmeet.databinding.ItemNearbyUserBinding
-
+import android.util.Base64
 class NearbyUserAdapter (private val onAddClick: (UserModel) -> Unit): RecyclerView.Adapter<NearbyUserAdapter.ViewHolder>() {
     private val users = mutableListOf<UserModel>()
 
     fun addUser(user: UserModel) {
-        if (users.none { it.uid == user.uid }) {
-            users.add(user)
-            notifyItemInserted(users.size - 1)
-        }
+        val uid = user.uid ?: return
+        if (users.any {it.uid == uid }) return
+        users.add(user)
+        notifyItemInserted(users.size - 1)
     }
 
     fun removeUser(uid: String) {
@@ -24,9 +27,7 @@ class NearbyUserAdapter (private val onAddClick: (UserModel) -> Unit): RecyclerV
         }
     }
 
-    fun getUserAt(position: Int): UserModel? {
-        return  if ( position in 0 until users.size) users[position] else null
-    }
+    fun getUserAt(position: Int): UserModel? = users.getOrNull(position)
     inner class ViewHolder(val binding: ItemNearbyUserBinding): RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -37,12 +38,31 @@ class NearbyUserAdapter (private val onAddClick: (UserModel) -> Unit): RecyclerV
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
       val user = users[position]
-        holder.binding.tvName.text = user.name?: "Unknow"
+     val binding = holder.binding
 
-        holder.binding.btnAdd.setOnClickListener {
-            onAddClick(user)
-        }
+        binding.tvName.text = user.name ?: "Unknown"
+        binding.tvDistance.text = "Nearby"
+
+        setProfileImageFromBase64(binding.profileImage, user.profileImage?: "")
+
+        binding.onlineDot.visibility = if (user.status == "Online") View.VISIBLE else View.GONE
+
+        binding.btnAdd.setOnClickListener { onAddClick(user) }
     }
 
     override fun getItemCount(): Int = users.size
+
+    private fun setProfileImageFromBase64(imageView: de.hdodenhof.circleimageview.CircleImageView, base64Str: String) {
+        if (base64Str.isNotEmpty()) {
+            try {
+                val bytes = Base64.decode(base64Str, Base64.DEFAULT)
+                val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                imageView.setImageBitmap(bitmap)
+            } catch (e: Exception) {
+                imageView.setImageResource(R.drawable.profileview)
+            }
+        }else{
+            imageView.setImageResource(R.drawable.profileview)
+        }
+    }
 }

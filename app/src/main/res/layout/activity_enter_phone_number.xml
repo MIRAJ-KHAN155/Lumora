@@ -7,6 +7,8 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/white"
+    android:fitsSystemWindows="true"
+    android:windowSoftInputMode="adjustResize|stateHidden"
     tools:context=".login.EnterPhoneNumber">
     <ImageButton
         android:id="@+id/backButtom"
